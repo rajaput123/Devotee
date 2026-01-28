@@ -9,8 +9,12 @@ import { BookingFlow } from '@/components/BookingFlow';
 import { BookingsScreen } from '@/components/BookingsScreen';
 import { RewardsScreen } from '@/components/RewardsScreen';
 import { ProfileScreen } from '@/components/ProfileScreen';
+import { SocialFeed } from '@/components/SocialFeed';
+import { CreatePostScreen } from '@/components/CreatePostScreen';
+import { GroupPlannerScreen } from '@/components/GroupPlannerScreen';
+import { FamilyTreeScreen } from '@/components/FamilyTreeScreen';
 
-type Screen = 'home' | 'search' | 'bookings' | 'rewards' | 'profile' | 'temple-detail' | 'booking-flow';
+type Screen = 'home' | 'search' | 'bookings' | 'rewards' | 'profile' | 'temple-detail' | 'booking-flow' | 'social' | 'create-post' | 'group-planner' | 'family-tree';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState('home');
@@ -52,6 +56,23 @@ const Index = () => {
     setSelectedSeva(null);
   };
 
+  const handleCreatePost = () => {
+    setCurrentScreen('create-post');
+  };
+
+  const handlePostComplete = () => {
+    setCurrentScreen('social');
+    setActiveTab('social');
+  };
+
+  const handleOpenGroupPlanner = () => {
+    setCurrentScreen('group-planner');
+  };
+
+  const handleOpenFamilyTree = () => {
+    setCurrentScreen('family-tree');
+  };
+
   // Render full-screen flows without nav
   if (currentScreen === 'temple-detail' && selectedTemple) {
     return (
@@ -74,6 +95,36 @@ const Index = () => {
     );
   }
 
+  if (currentScreen === 'create-post') {
+    return (
+      <CreatePostScreen 
+        onBack={() => setCurrentScreen('social')}
+        onPost={handlePostComplete}
+      />
+    );
+  }
+
+  if (currentScreen === 'group-planner') {
+    return (
+      <GroupPlannerScreen 
+        onBack={() => {
+          setCurrentScreen(activeTab as Screen);
+        }}
+      />
+    );
+  }
+
+  if (currentScreen === 'family-tree') {
+    return (
+      <FamilyTreeScreen 
+        onBack={() => {
+          setCurrentScreen('profile');
+          setActiveTab('profile');
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Show header only on home */}
@@ -82,14 +133,25 @@ const Index = () => {
       {/* Main Content */}
       <main>
         {activeTab === 'home' && (
-          <HomeScreen onSelectTemple={handleSelectTemple} />
+          <HomeScreen 
+            onSelectTemple={handleSelectTemple} 
+            onOpenGroupPlanner={handleOpenGroupPlanner}
+          />
         )}
         {activeTab === 'search' && (
           <ExploreScreen onSelectTemple={handleSelectTemple} />
         )}
+        {activeTab === 'social' && (
+          <SocialFeed onCreatePost={handleCreatePost} />
+        )}
         {activeTab === 'bookings' && <BookingsScreen />}
         {activeTab === 'rewards' && <RewardsScreen />}
-        {activeTab === 'profile' && <ProfileScreen />}
+        {activeTab === 'profile' && (
+          <ProfileScreen 
+            onOpenFamilyTree={handleOpenFamilyTree}
+            onOpenGroupPlanner={handleOpenGroupPlanner}
+          />
+        )}
       </main>
 
       {/* Bottom Navigation */}

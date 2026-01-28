@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { FamilyMember } from '@/types/temple';
 import { mockFamilyMembers, gotraOptions, rashiOptions, nakshatraOptions } from '@/data/mockData';
-import { User, Plus, ChevronRight, Edit2, Award, Calendar, Ticket, Gift, Crown } from 'lucide-react';
+import { User, Plus, ChevronRight, Edit2, Award, Calendar, Ticket, Gift, Crown, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-export function ProfileScreen() {
+interface ProfileScreenProps {
+  onOpenFamilyTree?: () => void;
+  onOpenGroupPlanner?: () => void;
+}
+
+export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileScreenProps) {
   const [activeTab, setActiveTab] = useState<'profile' | 'family' | 'history'>('profile');
 
   const user = {
@@ -82,6 +87,24 @@ export function ProfileScreen() {
           <div className="animate-fade-in space-y-4">
             {/* Quick Actions */}
             <div className="grid grid-cols-2 gap-3">
+              <button 
+                onClick={onOpenGroupPlanner}
+                className="flex flex-col items-center gap-2 p-4 bg-card rounded-xl border border-border hover:shadow-card transition-all"
+              >
+                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Users className="w-6 h-6 text-accent" />
+                </div>
+                <span className="text-sm font-medium text-foreground">Group Visits</span>
+              </button>
+              <button 
+                onClick={onOpenFamilyTree}
+                className="flex flex-col items-center gap-2 p-4 bg-card rounded-xl border border-border hover:shadow-card transition-all"
+              >
+                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                  <User className="w-6 h-6 text-accent" />
+                </div>
+                <span className="text-sm font-medium text-foreground">Family Tree</span>
+              </button>
               <button className="flex flex-col items-center gap-2 p-4 bg-card rounded-xl border border-border hover:shadow-card transition-all">
                 <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
                   <Gift className="w-6 h-6 text-accent" />

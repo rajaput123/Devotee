@@ -3,7 +3,7 @@ import { mockTemples, mockSevas } from '@/data/mockData';
 import { SearchBar } from '@/components/SearchBar';
 import { TempleCard } from '@/components/TempleCard';
 import { CategoryChips } from '@/components/CategoryChips';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Temple, Seva } from '@/types/temple';
 
@@ -11,9 +11,10 @@ import heroTemple from '@/assets/hero-temple.jpg';
 
 interface HomeScreenProps {
   onSelectTemple: (temple: Temple) => void;
+  onOpenGroupPlanner?: () => void;
 }
 
-export function HomeScreen({ onSelectTemple }: HomeScreenProps) {
+export function HomeScreen({ onSelectTemple, onOpenGroupPlanner }: HomeScreenProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -98,9 +99,9 @@ export function HomeScreen({ onSelectTemple }: HomeScreenProps) {
         </div>
       </div>
 
-      {/* Quick Sevas */}
+      {/* Quick Actions */}
       <div className="mt-8 px-4">
-        <h2 className="font-serif text-xl font-semibold text-foreground mb-4">Quick Sevas</h2>
+        <h2 className="font-serif text-xl font-semibold text-foreground mb-4">Quick Actions</h2>
         <div className="grid grid-cols-4 gap-3">
           {[
             { icon: '🪷', label: 'Archana' },
@@ -117,6 +118,23 @@ export function HomeScreen({ onSelectTemple }: HomeScreenProps) {
             </button>
           ))}
         </div>
+
+        {/* Group Visit Planner Button */}
+        {onOpenGroupPlanner && (
+          <button
+            onClick={onOpenGroupPlanner}
+            className="w-full mt-4 flex items-center gap-3 p-4 bg-accent/10 rounded-xl border border-accent/20 hover:bg-accent/20 transition-all"
+          >
+            <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+              <Users className="w-6 h-6 text-accent" />
+            </div>
+            <div className="flex-1 text-left">
+              <p className="font-medium text-foreground">Plan Group Pilgrimage</p>
+              <p className="text-xs text-muted-foreground">Invite family & friends to visit together</p>
+            </div>
+            <ChevronRight className="w-5 h-5 text-accent" />
+          </button>
+        )}
       </div>
 
       {/* Devotional Quote */}
