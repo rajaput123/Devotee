@@ -1,4 +1,4 @@
-import { Home, Search, Calendar, User, Sparkles } from 'lucide-react';
+import { Home, Search, Calendar, User, Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BottomNavProps {
@@ -9,8 +9,8 @@ interface BottomNavProps {
 const navItems = [
   { id: 'home', icon: Home, label: 'Home' },
   { id: 'search', icon: Search, label: 'Explore' },
+  { id: 'social', icon: Heart, label: 'Stories' },
   { id: 'bookings', icon: Calendar, label: 'Bookings' },
-  { id: 'rewards', icon: Sparkles, label: 'Rewards' },
   { id: 'profile', icon: User, label: 'Profile' },
 ];
 
