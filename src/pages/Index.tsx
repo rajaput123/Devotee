@@ -1,26 +1,52 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Temple, Seva } from '@/types/temple';
 import { Header } from '@/components/Header';
 import { BottomNav } from '@/components/BottomNav';
 import { HomeScreen } from '@/components/HomeScreen';
 import { ExploreScreen } from '@/components/ExploreScreen';
-import { TempleDetail } from '@/components/TempleDetail';
+import { TempleDetailTabs } from '@/components/TempleDetailTabs';
 import { BookingFlow } from '@/components/BookingFlow';
 import { BookingsScreen } from '@/components/BookingsScreen';
 import { RewardsScreen } from '@/components/RewardsScreen';
 import { ProfileScreen } from '@/components/ProfileScreen';
-import { SocialFeed } from '@/components/SocialFeed';
-import { CreatePostScreen } from '@/components/CreatePostScreen';
+import { SocialFeedEnhanced } from '@/components/SocialFeedEnhanced';
+import { CreatePostEnhanced } from '@/components/CreatePostEnhanced';
 import { GroupPlannerScreen } from '@/components/GroupPlannerScreen';
-import { FamilyTreeScreen } from '@/components/FamilyTreeScreen';
+import { FamilyTreeVisual } from '@/components/FamilyTreeVisual';
+import { SplashScreen } from '@/components/SplashScreen';
+import { AuthScreen } from '@/components/AuthScreen';
 
 type Screen = 'home' | 'search' | 'bookings' | 'rewards' | 'profile' | 'temple-detail' | 'booking-flow' | 'social' | 'create-post' | 'group-planner' | 'family-tree';
+type AppState = 'splash' | 'auth' | 'main';
 
 const Index = () => {
+  const [appState, setAppState] = useState<AppState>('splash');
   const [activeTab, setActiveTab] = useState('home');
   const [currentScreen, setCurrentScreen] = useState<Screen>('home');
   const [selectedTemple, setSelectedTemple] = useState<Temple | null>(null);
   const [selectedSeva, setSelectedSeva] = useState<Seva | null>(null);
+
+  // Check if user is authenticated (simulated)
+  useEffect(() => {
+    const isAuthenticated = localStorage.getItem('temple_seva_auth');
+    if (isAuthenticated) {
+      setAppState('main');
+    }
+  }, []);
+
+  const handleSplashComplete = () => {
+    const isAuthenticated = localStorage.getItem('temple_seva_auth');
+    if (isAuthenticated) {
+      setAppState('main');
+    } else {
+      setAppState('auth');
+    }
+  };
+
+  const handleAuthComplete = () => {
+    localStorage.setItem('temple_seva_auth', 'true');
+    setAppState('main');
+  };
 
   const handleSelectTemple = (temple: Temple) => {
     setSelectedTemple(temple);
@@ -73,10 +99,20 @@ const Index = () => {
     setCurrentScreen('family-tree');
   };
 
+  // Render Splash Screen
+  if (appState === 'splash') {
+    return <SplashScreen onComplete={handleSplashComplete} />;
+  }
+
+  // Render Auth Screen
+  if (appState === 'auth') {
+    return <AuthScreen onComplete={handleAuthComplete} />;
+  }
+
   // Render full-screen flows without nav
   if (currentScreen === 'temple-detail' && selectedTemple) {
     return (
-      <TempleDetail 
+      <TempleDetailTabs 
         temple={selectedTemple} 
         onBack={handleBack}
         onBookSeva={handleBookSeva}
@@ -97,7 +133,7 @@ const Index = () => {
 
   if (currentScreen === 'create-post') {
     return (
-      <CreatePostScreen 
+      <CreatePostEnhanced 
         onBack={() => setCurrentScreen('social')}
         onPost={handlePostComplete}
       />
@@ -116,7 +152,7 @@ const Index = () => {
 
   if (currentScreen === 'family-tree') {
     return (
-      <FamilyTreeScreen 
+      <FamilyTreeVisual 
         onBack={() => {
           setCurrentScreen('profile');
           setActiveTab('profile');
@@ -142,7 +178,7 @@ const Index = () => {
           <ExploreScreen onSelectTemple={handleSelectTemple} />
         )}
         {activeTab === 'social' && (
-          <SocialFeed onCreatePost={handleCreatePost} />
+          <SocialFeedEnhanced onCreatePost={handleCreatePost} />
         )}
         {activeTab === 'bookings' && <BookingsScreen />}
         {activeTab === 'rewards' && <RewardsScreen />}

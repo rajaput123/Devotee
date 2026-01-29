@@ -3,7 +3,7 @@ import { mockTemples, mockSevas } from '@/data/mockData';
 import { SearchBar } from '@/components/SearchBar';
 import { TempleCard } from '@/components/TempleCard';
 import { CategoryChips } from '@/components/CategoryChips';
-import { ChevronRight, Users } from 'lucide-react';
+import { ChevronRight, Users, Flower2, Droplets, Flame, Eye, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Temple, Seva } from '@/types/temple';
 
@@ -13,6 +13,13 @@ interface HomeScreenProps {
   onSelectTemple: (temple: Temple) => void;
   onOpenGroupPlanner?: () => void;
 }
+
+const quickActions = [
+  { icon: Flower2, label: 'Archana', color: 'text-pink-500' },
+  { icon: Droplets, label: 'Abhishekam', color: 'text-blue-500' },
+  { icon: Flame, label: 'Homam', color: 'text-orange-500' },
+  { icon: Eye, label: 'Darshan', color: 'text-purple-500' },
+];
 
 export function HomeScreen({ onSelectTemple, onOpenGroupPlanner }: HomeScreenProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,17 +110,14 @@ export function HomeScreen({ onSelectTemple, onOpenGroupPlanner }: HomeScreenPro
       <div className="mt-8 px-4">
         <h2 className="font-serif text-xl font-semibold text-foreground mb-4">Quick Actions</h2>
         <div className="grid grid-cols-4 gap-3">
-          {[
-            { icon: '🪷', label: 'Archana' },
-            { icon: '💧', label: 'Abhishekam' },
-            { icon: '🔥', label: 'Homam' },
-            { icon: '👁️', label: 'Darshan' },
-          ].map((seva) => (
+          {quickActions.map((seva) => (
             <button 
               key={seva.label}
               className="flex flex-col items-center gap-2 p-3 bg-card rounded-xl border border-border hover:shadow-card transition-all"
             >
-              <span className="text-2xl">{seva.icon}</span>
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <seva.icon className={`w-5 h-5 ${seva.color}`} />
+              </div>
               <span className="text-xs font-medium text-foreground">{seva.label}</span>
             </button>
           ))}
@@ -140,7 +144,7 @@ export function HomeScreen({ onSelectTemple, onOpenGroupPlanner }: HomeScreenPro
       {/* Devotional Quote */}
       <div className="mt-8 mx-4 p-6 bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl border border-border">
         <div className="lotus-divider text-accent">
-          <span>🕉️</span>
+          <Sparkles className="w-5 h-5" />
         </div>
         <p className="text-center font-serif text-lg text-foreground italic">
           "When you visit a temple, you are going to receive the blessings of the divine."
