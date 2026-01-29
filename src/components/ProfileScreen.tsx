@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FamilyMember } from '@/types/temple';
-import { mockFamilyMembers, gotraOptions, rashiOptions, nakshatraOptions } from '@/data/mockData';
-import { User, Plus, ChevronRight, Edit2, Award, Calendar, Ticket, Gift, Crown, Users } from 'lucide-react';
+import { mockFamilyMembers } from '@/data/mockData';
+import { User, Plus, ChevronRight, Edit2, Award, Calendar, Ticket, Gift, Crown, Users, Settings, LogOut, HelpCircle, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -20,6 +20,11 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
     tier: 'Gold',
     credits: 2500,
     totalVisits: 45,
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('temple_seva_auth');
+    window.location.reload();
   };
 
   return (
@@ -62,7 +67,7 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
         <div className="flex gap-2 bg-card rounded-xl p-1 shadow-card">
           {[
             { id: 'profile', label: 'Profile', icon: User },
-            { id: 'family', label: 'Family', icon: User },
+            { id: 'family', label: 'Family', icon: Users },
             { id: 'history', label: 'History', icon: Calendar },
           ].map((tab) => (
             <button
@@ -124,13 +129,14 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
               {[
                 { icon: User, label: 'Edit Profile', desc: 'Update your details' },
                 { icon: Ticket, label: 'My Bookings', desc: 'View all bookings' },
+                { icon: Bell, label: 'Notifications', desc: 'Manage notifications' },
                 { icon: Gift, label: 'Redeem Credits', desc: `${user.credits} credits available` },
               ].map((item, i) => (
                 <button 
                   key={item.label}
                   className={cn(
                     "w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors",
-                    i < 2 && "border-b border-border"
+                    i < 3 && "border-b border-border"
                   )}
                 >
                   <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
@@ -144,6 +150,39 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
                 </button>
               ))}
             </div>
+
+            {/* Settings & Help */}
+            <div className="bg-card rounded-xl border border-border overflow-hidden">
+              {[
+                { icon: Settings, label: 'Settings' },
+                { icon: HelpCircle, label: 'Help & Support' },
+                { icon: LogOut, label: 'Logout', danger: true },
+              ].map((item, i) => (
+                <button 
+                  key={item.label}
+                  onClick={item.label === 'Logout' ? handleLogout : undefined}
+                  className={cn(
+                    "w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors",
+                    i < 2 && "border-b border-border"
+                  )}
+                >
+                  <div className={cn(
+                    "w-10 h-10 rounded-lg flex items-center justify-center",
+                    item.danger ? "bg-destructive/10" : "bg-secondary"
+                  )}>
+                    <item.icon className={cn(
+                      "w-5 h-5",
+                      item.danger ? "text-destructive" : "text-primary"
+                    )} />
+                  </div>
+                  <span className={cn(
+                    "font-medium flex-1 text-left",
+                    item.danger ? "text-destructive" : "text-foreground"
+                  )}>{item.label}</span>
+                  <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -151,7 +190,7 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
           <div className="animate-fade-in">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-serif text-lg font-semibold text-foreground">Family Members</h2>
-              <Button variant="gold" size="sm">
+              <Button variant="gold" size="sm" onClick={onOpenFamilyTree}>
                 <Plus className="w-4 h-4 mr-1" /> Add
               </Button>
             </div>
@@ -178,6 +217,14 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
                 </div>
               ))}
             </div>
+
+            <Button 
+              variant="outline" 
+              className="w-full mt-4"
+              onClick={onOpenFamilyTree}
+            >
+              View Full Family Tree
+            </Button>
           </div>
         )}
 
@@ -196,7 +243,7 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
                   className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border"
                 >
                   <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
-                    <span className="text-2xl">🛕</span>
+                    <Building2 className="w-6 h-6 text-accent" />
                   </div>
                   <div className="flex-1">
                     <p className="font-medium text-foreground">{visit.temple}</p>
@@ -215,3 +262,6 @@ export function ProfileScreen({ onOpenFamilyTree, onOpenGroupPlanner }: ProfileS
     </div>
   );
 }
+
+// Import at top of file needs to be added
+import { Building2 } from 'lucide-react';
